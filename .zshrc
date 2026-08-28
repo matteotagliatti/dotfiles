@@ -77,6 +77,8 @@ export EDITOR="nvim"
 export PATH="$HOME/.local/bin:$PATH" # Add user bin directory to PATH
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# fzf --zsh binds Tab to fzf-completion; fzf-tab must own Tab instead
+enable-fzf-tab
 eval "$(zoxide init zsh)"
 eval "$(mise activate zsh)"
 
@@ -96,6 +98,16 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # opencode
 export PATH=/home/matteo/.opencode/bin:$PATH
+
+# fzf-tab slurps typeahead with `gdd` if it exists, otherwise `dd`. Ubuntu's
+# default `dd` is uutils, which ignores iflag=nonblock and blocks until you
+# type — first Tab shows an empty list (Aloxaf/fzf-tab#549).
+if [[ -x /usr/bin/gnudd ]]; then
+  mkdir -p "$HOME/.local/bin"
+  [[ "$(readlink -f "$HOME/.local/bin/gdd" 2>/dev/null)" == /usr/bin/gnudd ]] ||
+    ln -sf /usr/bin/gnudd "$HOME/.local/bin/gdd"
+  rehash
+fi
 
 # zprof
 

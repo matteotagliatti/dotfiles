@@ -53,7 +53,7 @@ git_branch() {
       dirty="%F{red}*%f"
     fi
     echo " %F{yellow}(%F{red}$branch$dirty%F{yellow})%f"
-  fi
+ fi
 }
 
 # Custom prompt
@@ -62,11 +62,7 @@ PROMPT=$'%F{blue}%1~%f$(git_branch) '
 
 # aliases
 alias v=nvim
-alias t=tmux
 alias ta='tmux attach'
-alias g=lazygit
-alias d=lazydocker
-alias e=exit
 alias ls='ls --color'
 alias ll='ls -l --color'
 alias ..='cd ..'
@@ -89,13 +85,4 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 
-# Bun
-[ -s "/home/matteo/.bun/_bun" ] && source "/home/matteo/.bun/_bun"
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-# opencode
-export PATH=/home/matteo/.opencode/bin:$PATH
-
 # zprof
-

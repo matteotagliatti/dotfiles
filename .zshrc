@@ -63,8 +63,6 @@ PROMPT=$'%F{blue}%1~%f$(git_branch) '
 # aliases
 alias v=nvim
 alias ta='tmux attach'
-alias ls='ls --color'
-alias ll='ls -l --color'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
@@ -72,9 +70,9 @@ alias ....='cd ../../..'
 export EDITOR="nvim"
 export PATH="$HOME/.local/bin:$PATH" # Add user bin directory to PATH
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 eval "$(zoxide init zsh)"
 eval "$(mise activate zsh)"
+source <(fzf --zsh)
 
 ###
 

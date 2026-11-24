@@ -63,6 +63,8 @@ PROMPT=$'%F{blue}%1~%f$(git_branch) '
 # aliases
 alias v=nvim
 alias ta='tmux attach'
+alias ls='ls --color'
+alias ll='ls -l --color'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
@@ -73,14 +75,5 @@ export PATH="$HOME/.local/bin:$PATH" # Add user bin directory to PATH
 eval "$(zoxide init zsh)"
 eval "$(mise activate zsh)"
 source <(fzf --zsh)
-
-###
-
-# pnpm
-export PNPM_HOME="/home/matteo/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
 
 # zprof

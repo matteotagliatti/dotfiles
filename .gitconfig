@@ -8,6 +8,5 @@
 [rerere]
   enabled = true
 [credential]
-	helper = !gh auth git-credential
-  helper = store # keep it last to work
-
+  helper = # empty on purpose: drops the system osxkeychain helper
+  helper = !gh auth git-credential

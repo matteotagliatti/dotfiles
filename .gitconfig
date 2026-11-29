@@ -9,4 +9,5 @@
   enabled = true
 [credential]
 	helper = !gh auth git-credential
-	helper = store # keep it last to work
+  helper = store # keep it last to work
+

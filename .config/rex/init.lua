@@ -23,6 +23,12 @@ prefix("r", "client.config.reload")
 prefix("-", "pane.split", { direction = "right" }) -- tmux split-window -h
 prefix("shift+-", "pane.split", { direction = "down" }) -- "_", tmux split-window -v
 prefix("z", "pane.zoom")
+
+-- Vim-style pane focus (tmux select-pane -L/-D/-U/-R)
+prefix("h", "pane.focus.left")
+prefix("j", "pane.focus.down")
+prefix("k", "pane.focus.up")
+prefix("l", "pane.focus.right")
 prefix("x", "client.tab.close") -- kill-window
 
 -- Tabs (tmux windows) -------------------------------------------------------
@@ -44,6 +50,7 @@ rex.bind("alt+shift+right", "client.tab.move.forward")
 prefix("s", "session.switch")
 prefix("shift+n", "session.next")
 prefix("shift+p", "session.previous")
+prefix("shift+x", "session.close") -- kill-session
 
 rex.bind("alt+up", "session.previous")
 rex.bind("alt+down", "session.next")

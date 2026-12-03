@@ -6,7 +6,7 @@ return {
 	config = function()
 		require("lualine").setup({
 			options = {
-				theme = require("catppuccin.utils.lualine")(),
+				-- theme = "16color",
 				separator = { left = "", right = "" },
 			},
 			sections = {

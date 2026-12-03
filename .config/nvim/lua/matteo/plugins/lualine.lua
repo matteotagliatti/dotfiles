@@ -6,7 +6,7 @@ return {
 	config = function()
 		require("lualine").setup({
 			options = {
-				-- theme = "16color",
+				-- theme = "auto",
 				separator = { left = "", right = "" },
 			},
 			sections = {
@@ -14,7 +14,10 @@ return {
 				lualine_a = { "mode" },
 				lualine_b = { "branch", "diff", "diagnostics" },
 				lualine_c = {
-					"buffers",
+					{
+						"buffers",
+						buffers_color = { active = "PmenuSel" },
+					},
 				},
 
 				-- right

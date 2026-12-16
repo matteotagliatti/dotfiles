@@ -38,7 +38,39 @@ prefix("p", "client.tab.previous")
 
 -- Sessions --------------------------------------------------------------------
 
-prefix("s", "session.switch")
+prefix("shift+s", "session.switch")
+
+-- Like tmux choose-tree: pick any window of any session
+rex.action({
+	name = "window_picker",
+	title = "Switch to Window…",
+	keywords = "choose-tree window tab session",
+	run = function(ctx)
+		local items = {}
+		for _, s in ipairs((rex.call("session.list") or {}).sessions or {}) do
+			local view = rex.call("session.view", { session_id = s.session_id }) or {}
+			for i, w in ipairs(view.windows or {}) do
+				local active = w.window_id == view.active_window_id and " *" or ""
+				-- sidebar shows the focused terminal's title; default labels are "Window <hex>"
+				local t = rex.block.call(TERMINAL, "title", { block_id = w.focused_block_id })
+				local name = (t and t.title ~= "" and t.title) or w.label
+				table.insert(items, {
+					id = s.session_id .. "|" .. w.window_id,
+					title = i .. ": " .. name .. active,
+					subtitle = s.label,
+					icon = "terminal",
+				})
+			end
+		end
+		local choice = rex.ui.pick({ title = "Windows", placeholder = "Filter sessions and windows", items = items })
+		if choice == nil then
+			return
+		end
+		local session_id, window_id = choice:match("^(.-)|(.+)$")
+		rex.client.queue("session.select", { session_id = session_id, window_id = window_id })
+	end,
+})
+prefix("s", "window_picker")
 prefix("shift+n", "session.next")
 prefix("shift+p", "session.previous")
 prefix("shift+x", "session.close") -- kill-session

@@ -62,7 +62,7 @@ PROMPT=$'%F{blue}%1~%f$(git_branch) '
 
 # aliases
 alias v=nvim
-alias l=lazygit
+alias g=lazygit
 alias e=exit
 alias c=clear
 alias ta='tmux attach'

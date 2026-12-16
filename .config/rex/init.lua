@@ -25,7 +25,6 @@ prefix("shift+-", "pane.split", { direction = "down" }) -- "_", tmux split-windo
 prefix("z", "pane.zoom")
 
 -- Vim-style pane focus (tmux select-pane -L/-D/-U/-R)
-prefix("h", "pane.focus.left")
 prefix("j", "pane.focus.down")
 prefix("k", "pane.focus.up")
 prefix("l", "pane.focus.right")
@@ -36,14 +35,6 @@ prefix("x", "client.tab.close") -- kill-window
 prefix("c", "client.tab.new")
 prefix("n", "client.tab.next")
 prefix("p", "client.tab.previous")
-
--- alt+left/right: previous/next tab
-rex.bind("alt+left", "client.tab.previous")
-rex.bind("alt+right", "client.tab.next")
-
--- alt+shift+left/right: move tab
-rex.bind("alt+shift+left", "client.tab.move.backward")
-rex.bind("alt+shift+right", "client.tab.move.forward")
 
 -- Sessions --------------------------------------------------------------------
 
